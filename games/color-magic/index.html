@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Color Magic</title>
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="192.png"><link rel="apple-touch-icon" href="192.png"><meta name="theme-color" content="#372669">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#6846ab,#291e59);color:white;font:600 16px system-ui;text-align:center;min-height:100dvh;display:grid;align-content:center;padding:14px}main{width:min(780px,94vw);margin:auto}h1{font-size:clamp(30px,7vmin,58px);margin:0 0 4vmin;letter-spacing:-.04em}img{width:1.6em;border-radius:28%;vertical-align:middle;margin-right:.35em}section{display:flex;gap:3vmin}a,button{color:inherit;text-decoration:none}section a{flex:1;background:#acfae2;color:#153b48;border:4px solid white;border-radius:30px;padding:4vmin 1vw;box-shadow:0 7px #149d94;transition:transform .18s}section a:hover{transform:translateY(-4px)}section a+a{background:#ffe097;color:#682a38;box-shadow:0 7px #eb8365}b,span{display:block;font-size:clamp(22px,5vmin,36px)}span{font-size:clamp(48px,13vmin,98px)}footer{margin-top:5vmin;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}button{font:inherit;background:#ffffff22;border:1px solid #fff8;border-radius:26px;padding:9px 18px;cursor:pointer}small{color:#e5dbff}@media(orientation:portrait){section{flex-direction:column}}@media(display-mode:standalone){#install{display:none}}
+</style>
+<main><h1><img src="192.png" alt="">Color Magic</h1>
+<section><a href="match.html"><span>🎈 🐣</span><b>Match &amp; Play</b>Colors, toys and animal families</a>
+<a href="create.html"><span>🎨 🌈</span><b>Paint &amp; Create</b>Brushes, bubbles and fireworks</a></section>
+<footer><a href="../../#games">‹ Games</a><button id="install">Install app</button><small id="status" role="status"></small></footer></main>
+<script>
+const msg=document.querySelector('#status'),btn=document.querySelector('#install');
+let offer;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e});
+btn.onclick=async()=>{if(offer){await offer.prompt();offer=null}else alert('Open the browser menu and choose Install app or Add to Home screen. On iPhone or iPad use Safari → Share → Add to Home Screen.')};
+addEventListener('appinstalled',()=>btn.hidden=true);
+if('serviceWorker' in navigator){
+ msg.textContent='Saving games for offline play…';
+ navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>msg.textContent='Ready offline').catch(()=>msg.textContent='Online play only');
+}
+</script></html>
