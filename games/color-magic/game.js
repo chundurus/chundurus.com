@@ -85,7 +85,7 @@ function drawObject(o){let x=o.x,y=o.y,w=275,h=260,angle=0,alpha=1;
  else if(!o.matched&&drag!==o)y+=Math.sin(clock/650+o.id)*8;
  if(o.matched){let p=Math.min(1,(clock-o.matchAt)/900),e=1-Math.pow(1-p,3);x=o.fromX+(targetX(o.slot)-o.fromX)*e;const ty=scenes[scene].ty;
  if(scenes[scene].family){x=o.fromX+(targetX(o.slot)+110-o.fromX)*e;y=o.fromY+(ty+50-o.fromY)*e;w=275-95*e;h=260-90*e;}
- else if(scene===1){y=o.fromY+(ty-110-o.fromY)*e;}
+ else if(scene===1){y=o.fromY+(ty+13-o.fromY)*e;w*=1-.6*e;h*=1-.6*e;}
  else if(scene===3){y=o.fromY+(ty-100-o.fromY)*e;w=230;h=270;angle=Math.sin(clock/130)*.035;}
  else{y=o.fromY+(ty-o.fromY)*e;w*=1-.43*p;h*=1-.43*p;if(scene===2){w*=1-.4*p;h*=1-.4*p;}alpha=1-.45*p;angle=scene===4?Math.sin(clock/110)*.06:0;}
  }
@@ -101,7 +101,7 @@ function render(now){requestAnimationFrame(render);if(paused||!ready){lastTime=n
  if(scene===4){ctx.save();ctx.strokeStyle='rgba(255,255,255,.48)';ctx.lineWidth=2;for(let i=0;i<12;i++){let y=900-((clock*.035+i*107)%810),x=50+((i*137)%1500)+Math.sin(clock/1600+i)*15;ctx.beginPath();ctx.arc(x,y,5+i%4*2,0,Math.PI*2);ctx.stroke();}ctx.restore();}
  if(scenes[scene].family)drawParents();drawHint();objects.filter(o=>o!==drag).forEach(drawObject);if(drag)drawObject(drag);drawParticles(delta/1000);header();
  for(let i=0;i<3;i++){let matched=objects.some(o=>o.slot===i&&o.matched);ctx.beginPath();ctx.arc(760+i*40,870,10,0,Math.PI*2);ctx.fillStyle=matched?'#fff3a2':'rgba(255,255,255,.5)';ctx.fill();}
- if(completeAt){roundRect(405,390,790,110,35,'rgba(255,255,255,.95)','#fff6b5');text(scenes[scene].family?'Wonderful! All babies matched!':'Wonderful! All colors matched!',800,430,37,'#247258');text('A new world is coming…',800,475,23,'#52717d');if(clock-completeAt>=3000)startRound((scene+1)%scenes.length);}
+ if(completeAt){const top=scene===1?134:390;roundRect(405,top,790,110,35,'rgba(255,255,255,.95)','#fff6b5');text(scenes[scene].family?'Wonderful! All babies matched!':'Wonderful! All colors matched!',800,top+40,37,'#247258');text('A new world is coming…',800,top+85,23,'#52717d');if(clock-completeAt>=3000)startRound((scene+1)%scenes.length);}
  if(menu)drawMenu();
  if(hold){let p=Math.min(1,(clock-hold.start)/5000);ctx.fillStyle='rgba(4,27,48,.72)';ctx.fillRect(0,110,W,790);roundRect(470,350,660,180,32,'#ffffff');text(hold.id==='exit'?'Keep holding to exit':'Keep holding to restart',800,400,34);roundRect(530,458,540,24,12,'#dae5ed');roundRect(530,458,Math.max(12,540*p),24,12,'#43b9a6');text(Math.max(1,Math.ceil(5-p*5))+' seconds',800,510,20);if(p>=1){const id=hold.id;hold=null;activePointer=null;if(id==='exit'){if(window.Android)Android.exit();else location.replace('./');}else startRound(scene);}}
  if(toastUntil>clock){roundRect(380,790,840,58,25,'rgba(12,38,67,.92)');text(toast,800,820,25,'white');}
